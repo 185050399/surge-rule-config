@@ -1,6 +1,6 @@
 # Surge 精细分流通用配置模板
 
-开箱即用的 Surge 5 / Surge 6（iOS / macOS）精细分流配置模板，支持**单入口粘贴机场订阅链接**即可自动完成地区分组与全套防泄露分流。
+开箱即用的 Surge 5.8+ / Surge 6（iOS / macOS）精细分流配置模板，支持**单入口粘贴机场订阅链接**即可自动完成地区分组与全套防泄露分流。
 
 ## 核心特性
 
@@ -13,15 +13,15 @@
 3. **Telegram 按官方 DC 精细分流**
    - 拆分 `TG DC5 APAC`（新加坡）、`TG DC1-3 US`（美洲）、`TG DC2-4 EU`（欧洲）与 `Telegram`（含 `iturrit.com`），搭配完整 `always-raw-tcp-hosts` 保障 MTProto 稳定高速。
 4. **国内抖音双层分流（与 TikTok 彻底隔离）**
-   - `Douyin Media`（视频/图片/直播流/Pitaya 模型）优先直连且保留原生 QUIC，刷视频秒开、不耗代理流量；
+   - `Douyin Media`（仅对纯净媒体域启用 `extended-matching`，绝不触碰泛用 `direct.txt`）优先直连且保留原生 QUIC，刷视频秒开并回收海外裸 IP 媒体流；
    - `Douyin IP` 独立控制主页/评论/发布作品的 IP 属地显示，日常可设为 `DIRECT`，需要时一键切换地区。
 5. **Apple 三层精细分流**
    - `Apple Push`（`push.apple.com` 独立代理保推送秒达）；
    - `Apple Proxy`（外区服务 + `sandbox.itunes.apple.com` TestFlight 沙箱）；
    - `Apple`（国内服务、CDN 大文件下载、`ls.apple.com` 定位与 `buy.itunes.apple.com` 正式账单直连）。
-6. **智能 QUIC 降级 & 广告防重试刷屏**
-   - 放行抖音媒体、苹果国内/CDN 及国内高频直连 App（支付宝、微信、淘宝、京东、美团、B 站等）与中国 IP 的原生 QUIC；
-   - 仅对海外代理与广告域名执行 QUIC 秒降级（`REJECT-NO-DROP`），并对激进重试广告 SDK 使用 `REJECT-DROP` 省电防刷屏。
+6. **原生 QUIC 治理 & 广告防重试刷屏（需 Surge 5.8+ / Surge 6）**
+   - 通过 `[General] block-quic = all-proxy` 原生开关自动放行全部直连国内应用（含抖音纯净媒体与苹果国内/CDN）HTTP/3，同时对代理流量毫秒级降级 TCP；
+   - 对激进重试广告 SDK 使用 `REJECT-DROP` 静默退避省电，默认关闭公共 Wi-Fi 共享代理（`allow-wifi-access = false`）保障外出安全。
 
 ## 快速上手（只需 1 步）
 

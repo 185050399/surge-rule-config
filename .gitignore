@@ -1,2 +1,11 @@
 .DS_Store
 *.bak
+*.bak.*
+*.tmp
+*.log
+.env
+*.p12
+*.pem
+*.key
+*.db
+*.db-*
